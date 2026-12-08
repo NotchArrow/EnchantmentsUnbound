@@ -1,11 +1,11 @@
 package com.notcharrow.enchantmentsunbound.commands;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.notcharrow.enchantmentsunbound.config.ConfigManager;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
 
 import java.util.*;
@@ -22,13 +22,13 @@ public class ConfigInfoCommand {
 				literal("eu")
 					.then(literal("configinfo")
 						.then(literal("anvilcaps")
-							.then(argument("Page Number", IntegerArgumentType.integer())
+							.then(argument("Page Number", IntegerArgument.integer())
 								.executes(ConfigInfoCommand::executeAnvilCaps)))
 						.then(literal("villagercaps")
-							.then(argument("Page Number", IntegerArgumentType.integer())
+							.then(argument("Page Number", IntegerArgument.integer())
 								.executes(ConfigInfoCommand::executeVillagerCaps)))
 						.then(literal("enchantcaps")
-							.then(argument("Page Number", IntegerArgumentType.integer())
+							.then(argument("Page Number", IntegerArgument.integer())
 								.executes(ConfigInfoCommand::executeCommandCaps)))
 						.then(literal("anvilcost")
 							.executes(ConfigInfoCommand::executeAnvilCost))
@@ -40,7 +40,7 @@ public class ConfigInfoCommand {
 	private static int executeAnvilCaps(CommandContext<CommandSourceStack> context) {
 		TreeMap<String, Integer> capMap = ConfigManager.config.enchantmentAnvilCaps;
 		List<Map.Entry<String, Integer>> capList = new ArrayList<>(capMap.entrySet());
-		int pageNumber = IntegerArgumentType.getInteger(context, "Page Number");
+		int pageNumber = IntegerArgument.getInteger(context, "Page Number");
 		int totalPages = (int) Math.ceil(capList.size() / 10.0);
 		pageNumber = Math.clamp(pageNumber, 1, totalPages);
 
@@ -70,7 +70,7 @@ public class ConfigInfoCommand {
 	private static int executeVillagerCaps(CommandContext<CommandSourceStack> context) {
 		TreeMap<String, Integer> capMap = ConfigManager.config.enchantmentVillagerCaps;
 		List<Map.Entry<String, Integer>> capList = new ArrayList<>(capMap.entrySet());
-		int pageNumber = IntegerArgumentType.getInteger(context, "Page Number");
+		int pageNumber = IntegerArgument.getInteger(context, "Page Number");
 		int totalPages = (int) Math.ceil(capList.size() / 10.0);
 		pageNumber = Math.clamp(pageNumber, 1, totalPages);
 
@@ -100,7 +100,7 @@ public class ConfigInfoCommand {
 	private static int executeCommandCaps(CommandContext<CommandSourceStack> context) {
 		TreeMap<String, Integer> capMap = ConfigManager.config.enchantmentCommandCaps;
 		List<Map.Entry<String, Integer>> capList = new ArrayList<>(capMap.entrySet());
-		int pageNumber = IntegerArgumentType.getInteger(context, "Page Number");
+		int pageNumber = IntegerArgument.getInteger(context, "Page Number");
 		int totalPages = (int) Math.ceil(capList.size() / 10.0);
 		pageNumber = Math.clamp(pageNumber, 1, totalPages);
 
